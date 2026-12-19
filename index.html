@@ -4,13 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#2563eb">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="WorkLauncher">
-    <title>WorkLauncher Pro Cloud - Dasbor Link & Tugas</title>
-    <link id="faviconLink" rel="icon" type="image/png">
+    <title>WorkLauncher Pro Cloud - Multi-Pengguna</title>
+    <link id="dynamicManifest" rel="manifest">
     <link id="appleTouchIcon" rel="apple-touch-icon">
-    <link id="manifestLink" rel="manifest">
     <style>
         :root {
             --bg-color: #f1f5f9;
@@ -19,16 +15,16 @@
             --text-secondary: #64748b;
             --accent: #2563eb;
             --accent-hover: #1d4ed8;
-            --danger: #ef4444;
             --success: #10b981;
             --warning: #f59e0b;
+            --danger: #ef4444;
             --border: #e2e8f0;
             --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
             --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
         }
 
-        [data-theme="dark"] {
-            --bg-color: #0b1120;
+        html.dark {
+            --bg-color: #0f172a;
             --card-bg: #1e293b;
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
@@ -36,7 +32,6 @@
             --accent-hover: #60a5fa;
             --border: #334155;
             --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.45);
         }
 
         * {
@@ -50,7 +45,7 @@
             background-color: var(--bg-color);
             color: var(--text-primary);
             min-height: 100vh;
-            padding: 20px;
+            padding: 18px;
             transition: background-color 0.2s, color 0.2s;
         }
 
@@ -65,8 +60,8 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 16px;
-            margin-bottom: 24px;
+            gap: 14px;
+            margin-bottom: 22px;
             padding-bottom: 16px;
             border-bottom: 1px solid var(--border);
         }
@@ -79,21 +74,15 @@
         }
 
         .brand h1 {
-            font-size: 1.5rem;
-            font-weight: 700;
+            font-size: 1.45rem;
+            font-weight: 800;
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .brand p {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            margin-top: 4px;
-        }
-
         .sync-badge {
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             font-weight: 600;
             padding: 4px 10px;
             border-radius: 999px;
@@ -105,23 +94,40 @@
             cursor: pointer;
         }
 
-        .sync-badge.synced {
-            background: rgba(16, 185, 129, 0.15);
+        .sync-badge.ok {
+            background: rgba(16, 185, 129, 0.16);
             color: #059669;
         }
+        html.dark .sync-badge.ok { color: #34d399; }
 
-        [data-theme="dark"] .sync-badge.synced {
-            color: #34d399;
+        .sync-badge.warn {
+            background: rgba(245, 158, 11, 0.18);
+            color: #d97706;
         }
 
-        .sync-badge.error {
-            background: rgba(239, 68, 68, 0.15);
+        .sync-badge.err {
+            background: rgba(239, 68, 68, 0.16);
             color: #dc2626;
         }
 
-        .sync-badge.warn {
-            background: rgba(245, 158, 11, 0.15);
-            color: #d97706;
+        .workspace-pill {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--accent);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .brand p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
         }
 
         .actions {
@@ -133,9 +139,9 @@
         button {
             cursor: pointer;
             border: none;
-            border-radius: 8px;
+            border-radius: 9px;
             padding: 9px 14px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
             display: inline-flex;
             align-items: center;
@@ -147,52 +153,33 @@
             background-color: var(--accent);
             color: #ffffff;
         }
+        .btn-primary:hover { background-color: var(--accent-hover); }
 
-        .btn-primary:hover {
-            background-color: var(--accent-hover);
+        .btn-install {
+            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            color: #ffffff;
         }
+        .btn-install:hover { filter: brightness(1.08); }
 
         .btn-secondary {
             background-color: var(--card-bg);
             color: var(--text-primary);
             border: 1px solid var(--border);
         }
+        .btn-secondary:hover { border-color: var(--accent); }
 
-        .btn-secondary:hover {
-            border-color: var(--accent);
-        }
-
-        .btn-install {
-            background: linear-gradient(135deg, #2563eb, #4f46e5);
-            color: #ffffff;
-            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
-        }
-
-        .btn-install:hover {
-            opacity: 0.92;
-        }
-
-        .btn-success {
-            background-color: var(--success);
-            color: #ffffff;
-        }
-
-        .btn-danger-outline {
-            background-color: transparent;
+        .btn-danger {
+            background-color: rgba(239, 68, 68, 0.12);
             color: var(--danger);
-            border: 1px solid var(--border);
+            border: 1px solid rgba(239, 68, 68, 0.25);
         }
+        .btn-danger:hover { background-color: var(--danger); color: #fff; }
 
-        .btn-danger-outline:hover {
-            border-color: var(--danger);
-            background: rgba(239, 68, 68, 0.08);
-        }
-
-        /* Main Layout */
+        /* Main Layout: Links + Todo Sidebar */
         .main-layout {
             display: grid;
-            grid-template-columns: 1fr 350px;
-            gap: 24px;
+            grid-template-columns: 1fr 340px;
+            gap: 22px;
             align-items: start;
         }
 
@@ -202,12 +189,12 @@
             }
         }
 
-        /* Search & Filter */
+        /* Controls */
         .controls {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 20px;
+            gap: 10px;
+            margin-bottom: 18px;
         }
 
         .search-box {
@@ -217,7 +204,7 @@
 
         .search-box input {
             width: 100%;
-            padding: 11px 15px;
+            padding: 11px 14px;
             border-radius: 10px;
             border: 1px solid var(--border);
             background-color: var(--card-bg);
@@ -225,7 +212,6 @@
             font-size: 0.9rem;
             outline: none;
         }
-
         .search-box input:focus {
             border-color: var(--accent);
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
@@ -233,23 +219,21 @@
 
         .categories {
             display: flex;
-            gap: 8px;
+            gap: 7px;
             overflow-x: auto;
-            padding-bottom: 4px;
+            padding-bottom: 2px;
         }
 
         .cat-pill {
-            padding: 7px 14px;
+            padding: 8px 14px;
             border-radius: 20px;
             background-color: var(--card-bg);
             border: 1px solid var(--border);
             color: var(--text-secondary);
             font-size: 0.82rem;
-            font-weight: 500;
+            font-weight: 600;
             white-space: nowrap;
-            cursor: pointer;
         }
-
         .cat-pill.active {
             background-color: var(--accent);
             color: #ffffff;
@@ -260,14 +244,14 @@
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-            gap: 16px;
+            gap: 14px;
         }
 
         .app-card {
             background-color: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 34px 14px 16px 14px;
+            padding: 34px 14px 16px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -275,7 +259,6 @@
             color: var(--text-primary);
             box-shadow: var(--shadow);
             position: relative;
-            cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
             user-select: none;
         }
@@ -287,8 +270,15 @@
         }
 
         .app-card.pinned {
-            border-color: rgba(37, 99, 235, 0.45);
-            background: linear-gradient(to bottom, rgba(37, 99, 235, 0.03), var(--card-bg));
+            border-color: rgba(245, 158, 11, 0.55);
+        }
+
+        .card-clickable {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            cursor: pointer;
         }
 
         .pin-btn {
@@ -298,21 +288,15 @@
             width: 26px;
             height: 26px;
             padding: 0;
-            border-radius: 6px;
+            border-radius: 7px;
             background: transparent;
             color: var(--text-secondary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             opacity: 0.45;
-            z-index: 5;
+            justify-content: center;
         }
-
-        .app-card.pinned .pin-btn,
-        .app-card:hover .pin-btn {
-            opacity: 1;
-        }
+        .app-card.pinned .pin-btn, .app-card:hover .pin-btn { opacity: 1; }
+        .app-card.pinned .pin-btn { background: rgba(245, 158, 11, 0.15); }
 
         .card-actions {
             position: absolute;
@@ -322,22 +306,16 @@
             gap: 3px;
             opacity: 0;
             transition: opacity 0.2s;
-            z-index: 5;
         }
-
-        .app-card:hover .card-actions {
-            opacity: 1;
-        }
+        .app-card:hover .card-actions { opacity: 1; }
 
         @media (hover: none) {
-            .card-actions, .pin-btn {
-                opacity: 1;
-            }
+            .card-actions, .pin-btn { opacity: 1; }
         }
 
         .icon-btn {
-            width: 25px;
-            height: 25px;
+            width: 24px;
+            height: 24px;
             padding: 0;
             border-radius: 6px;
             background: var(--bg-color);
@@ -348,49 +326,42 @@
             font-size: 0.72rem;
             border: 1px solid var(--border);
         }
-
-        .icon-btn:hover {
-            color: var(--text-primary);
-            border-color: var(--accent);
-        }
-
-        .icon-btn.delete:hover {
-            color: var(--danger);
-            border-color: var(--danger);
-        }
+        .icon-btn:hover { color: var(--text-primary); border-color: var(--accent); }
+        .icon-btn.delete:hover { color: var(--danger); border-color: var(--danger); }
 
         .app-icon {
-            width: 56px;
-            height: 56px;
-            border-radius: 14px;
+            width: 58px;
+            height: 58px;
+            border-radius: 15px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.7rem;
-            margin-bottom: 10px;
+            font-size: 1.65rem;
+            margin-bottom: 11px;
             color: #fff;
-            font-weight: 700;
+            font-weight: 800;
             overflow: hidden;
-            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
         }
 
-        .app-icon.favicon-box {
+        .app-icon.favicon-mode {
             background-color: #ffffff;
             border: 1px solid var(--border);
             padding: 8px;
+        }
+        html.dark .app-icon.favicon-mode {
+            background-color: #f8fafc;
         }
 
         .app-icon img {
             width: 100%;
             height: 100%;
             object-fit: contain;
-            border-radius: 6px;
         }
 
         .app-title {
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.92rem;
-            margin-bottom: 4px;
             line-height: 1.3;
             word-break: break-word;
         }
@@ -398,32 +369,31 @@
         .app-note {
             font-size: 0.74rem;
             color: var(--text-secondary);
-            margin-bottom: 8px;
-            line-height: 1.3;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
+            margin-top: 3px;
+            line-height: 1.25;
+            max-width: 100%;
             overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .app-cat {
+            margin-top: 7px;
             font-size: 0.7rem;
+            font-weight: 600;
             color: var(--text-secondary);
             background: rgba(100, 116, 139, 0.12);
-            padding: 2px 8px;
+            padding: 2px 9px;
             border-radius: 6px;
-            margin-top: auto;
         }
 
-        /* Todo Sidebar */
+        /* Todo Panel */
         .todo-panel {
             background-color: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 20px;
+            padding: 18px;
             box-shadow: var(--shadow);
-            position: sticky;
-            top: 20px;
         }
 
         .todo-header {
@@ -431,8 +401,6 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 14px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border);
         }
 
         .todo-header h2 {
@@ -440,52 +408,47 @@
             font-weight: 700;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
         }
 
         .todo-badge {
-            background: rgba(37, 99, 235, 0.12);
-            color: var(--accent);
             font-size: 0.75rem;
             font-weight: 700;
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--accent);
             padding: 3px 9px;
-            border-radius: 12px;
+            border-radius: 999px;
         }
 
         .todo-form {
             display: flex;
             flex-direction: column;
             gap: 8px;
-            margin-bottom: 16px;
-            background: var(--bg-color);
-            padding: 12px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
+            margin-bottom: 14px;
         }
 
         .todo-form input, .todo-form select {
             width: 100%;
-            padding: 8px 10px;
+            padding: 9px 11px;
             border-radius: 8px;
             border: 1px solid var(--border);
-            background: var(--card-bg);
+            background: var(--bg-color);
             color: var(--text-primary);
             font-size: 0.85rem;
             outline: none;
         }
 
-        .todo-form-row {
+        .todo-meta-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
         }
 
         .todo-list {
-            list-style: none;
             display: flex;
             flex-direction: column;
             gap: 8px;
-            max-height: 440px;
+            max-height: 460px;
             overflow-y: auto;
         }
 
@@ -493,28 +456,26 @@
             display: flex;
             align-items: flex-start;
             gap: 10px;
-            padding: 10px 12px;
+            padding: 10px 11px;
             border-radius: 10px;
-            background-color: var(--bg-color);
+            background: var(--bg-color);
             border: 1px solid var(--border);
-            transition: opacity 0.2s;
         }
 
         .todo-item.urgent {
             border-left: 3px solid var(--danger);
         }
 
-        .todo-item.completed {
-            opacity: 0.58;
+        .todo-item.done {
+            opacity: 0.6;
         }
 
         .todo-item input[type="checkbox"] {
-            width: 17px;
-            height: 17px;
-            margin-top: 2px;
-            accent-color: var(--accent);
+            margin-top: 3px;
+            width: 16px;
+            height: 16px;
             cursor: pointer;
-            flex-shrink: 0;
+            accent-color: var(--accent);
         }
 
         .todo-content {
@@ -523,131 +484,93 @@
         }
 
         .todo-text {
-            font-size: 0.88rem;
+            font-size: 0.87rem;
             font-weight: 500;
             line-height: 1.35;
             word-break: break-word;
         }
 
-        .todo-item.completed .todo-text {
+        .todo-item.done .todo-text {
             text-decoration: line-through;
             color: var(--text-secondary);
         }
 
-        .todo-meta {
+        .todo-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 5px;
             margin-top: 5px;
-            align-items: center;
         }
 
-        .meta-tag {
+        .tag-mini {
             font-size: 0.7rem;
             padding: 2px 6px;
-            border-radius: 4px;
+            border-radius: 5px;
             background: rgba(100, 116, 139, 0.14);
             color: var(--text-secondary);
-        }
-
-        .meta-tag.urgent {
-            background: rgba(239, 68, 68, 0.14);
-            color: var(--danger);
             font-weight: 600;
         }
 
-        .meta-link {
-            font-size: 0.7rem;
-            padding: 2px 7px;
-            border-radius: 4px;
+        .tag-mini.urgent {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        .tag-mini.link-ref {
             background: rgba(37, 99, 235, 0.14);
             color: var(--accent);
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
+            cursor: pointer;
         }
 
-        .meta-link:hover {
-            text-decoration: underline;
-        }
-
-        .todo-delete {
+        .todo-del {
             background: transparent;
             color: var(--text-secondary);
             padding: 2px 6px;
             font-size: 0.85rem;
-            border-radius: 4px;
         }
-
-        .todo-delete:hover {
-            color: var(--danger);
-        }
+        .todo-del:hover { color: var(--danger); }
 
         .todo-footer {
-            margin-top: 12px;
-            padding-top: 10px;
-            border-top: 1px solid var(--border);
+            margin-top: 10px;
             display: flex;
             justify-content: flex-end;
-        }
-
-        .btn-clear {
-            background: transparent;
-            color: var(--text-secondary);
-            font-size: 0.78rem;
-            padding: 4px 8px;
-        }
-
-        .btn-clear:hover {
-            color: var(--danger);
         }
 
         /* Modal */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(15, 23, 42, 0.6);
             display: none;
             align-items: center;
             justify-content: center;
             padding: 16px;
             z-index: 100;
+            backdrop-filter: blur(2px);
         }
-
-        .modal-backdrop.open {
-            display: flex;
-        }
+        .modal-backdrop.open { display: flex; }
 
         .modal {
             background: var(--card-bg);
-            border-radius: 16px;
+            border-radius: 18px;
             width: 100%;
-            max-width: 470px;
+            max-width: 460px;
             max-height: 92vh;
             overflow-y: auto;
-            padding: 24px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+            padding: 22px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
             border: 1px solid var(--border);
         }
 
         .modal h2 {
             font-size: 1.2rem;
             margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .modal p.sub {
-            font-size: 0.84rem;
-            color: var(--text-secondary);
-            margin-bottom: 14px;
-            line-height: 1.45;
-        }
-
-        .form-group {
-            margin-bottom: 13px;
-        }
-
+        .form-group { margin-bottom: 13px; }
         .form-group label {
             display: block;
             font-size: 0.82rem;
@@ -658,76 +581,83 @@
 
         .form-group input, .form-group select {
             width: 100%;
-            padding: 9px 12px;
-            border-radius: 8px;
+            padding: 10px 12px;
+            border-radius: 9px;
             border: 1px solid var(--border);
             background: var(--bg-color);
             color: var(--text-primary);
             font-size: 0.9rem;
         }
 
-        .hint {
-            font-size: 0.75rem;
+        .helper-text {
+            font-size: 0.74rem;
             color: var(--text-secondary);
             margin-top: 4px;
+            line-height: 1.35;
+        }
+
+        .error-banner {
+            display: none;
+            padding: 10px 12px;
+            border-radius: 9px;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: var(--danger);
+            font-size: 0.78rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
         }
 
         /* Logo Mode Tabs */
-        .logo-preview-box {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 12px;
-            border-radius: 12px;
-            background: var(--bg-color);
-            border: 1px solid var(--border);
-            margin-bottom: 10px;
-        }
-
         .logo-tabs {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 6px;
             margin-bottom: 10px;
         }
-
         .logo-tab {
             padding: 7px 6px;
-            font-size: 0.78rem;
             border-radius: 8px;
             border: 1px solid var(--border);
             background: var(--bg-color);
             color: var(--text-secondary);
+            font-size: 0.78rem;
             justify-content: center;
-            text-align: center;
         }
-
         .logo-tab.active {
             border-color: var(--accent);
             background: rgba(37, 99, 235, 0.14);
             color: var(--accent);
         }
 
+        .logo-preview-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 10px;
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+
         .emoji-picker {
             display: flex;
             gap: 6px;
             flex-wrap: wrap;
-            margin-top: 8px;
         }
-
         .emoji-option {
             width: 34px;
             height: 34px;
             border-radius: 8px;
             border: 1px solid var(--border);
             background: var(--bg-color);
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
         }
-
         .emoji-option.selected {
             border-color: var(--accent);
             background: rgba(37, 99, 235, 0.15);
@@ -736,48 +666,45 @@
         .modal-footer {
             display: flex;
             justify-content: flex-end;
-            gap: 10px;
+            gap: 8px;
             margin-top: 18px;
         }
 
         /* PIN Lock Screen */
-        .lock-screen {
+        .pin-overlay {
             position: fixed;
             inset: 0;
             background: var(--bg-color);
-            z-index: 500;
+            z-index: 300;
             display: none;
             align-items: center;
             justify-content: center;
             padding: 20px;
         }
+        .pin-overlay.open { display: flex; }
 
-        .lock-screen.active {
-            display: flex;
-        }
-
-        .lock-box {
+        .pin-card {
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: 20px;
-            padding: 32px 24px;
+            padding: 28px 24px;
             width: 100%;
-            max-width: 360px;
+            max-width: 340px;
             text-align: center;
             box-shadow: var(--shadow-hover);
         }
 
-        .lock-box input {
+        .pin-card input {
             width: 100%;
             text-align: center;
-            letter-spacing: 8px;
             font-size: 1.5rem;
+            letter-spacing: 8px;
             padding: 12px;
+            margin: 16px 0;
             border-radius: 12px;
             border: 1px solid var(--border);
             background: var(--bg-color);
             color: var(--text-primary);
-            margin: 16px 0;
         }
 
         /* Toast */
@@ -785,27 +712,23 @@
             position: fixed;
             bottom: 20px;
             right: 20px;
-            background: #1e293b;
+            background: #0f172a;
             color: #fff;
-            padding: 12px 18px;
-            border-radius: 8px;
+            padding: 11px 16px;
+            border-radius: 10px;
             font-size: 0.85rem;
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25);
             transform: translateY(100px);
             opacity: 0;
-            transition: all 0.3s;
-            z-index: 600;
+            transition: all 0.25s;
+            z-index: 400;
         }
-
-        .toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
+        .toast.show { transform: translateY(0); opacity: 1; }
 
         .empty-state {
             grid-column: 1 / -1;
             text-align: center;
-            padding: 40px 20px;
+            padding: 44px 20px;
             color: var(--text-secondary);
         }
     </style>
@@ -813,15 +736,13 @@
 <body>
 
 <!-- Layar Kunci PIN -->
-<div class="lock-screen" id="lockScreen">
-    <div class="lock-box">
-        <div style="font-size: 2.5rem; margin-bottom: 8px;">🔒</div>
-        <h2>WorkLauncher Terkunci</h2>
-        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px;">Masukkan PIN untuk membuka ruang kerja</p>
-        <form onsubmit="unlockApp(event)">
-            <input type="password" id="pinUnlockInput" maxlength="6" inputmode="numeric" placeholder="••••" required>
-            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Buka Kunci</button>
-        </form>
+<div class="pin-overlay" id="pinOverlay">
+    <div class="pin-card">
+        <div style="font-size: 2.4rem; margin-bottom: 8px;">🔒</div>
+        <h2 style="font-size: 1.2rem;">Ruang Kerja Terkunci</h2>
+        <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 4px;">Masukkan PIN untuk membuka WorkLauncher</p>
+        <input type="password" id="pinUnlockInput" maxlength="6" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') verifyPin()">
+        <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="verifyPin()">Buka Kunci</button>
     </div>
 </div>
 
@@ -830,26 +751,27 @@
         <div class="brand">
             <div class="brand-row">
                 <h1>🚀 WorkLauncher</h1>
-                <span class="sync-badge" id="syncStatusBadge" onclick="openCloudModal()" title="Klik untuk mengatur sinkronisasi Supabase">⚪ Mode Lokal</span>
+                <span class="workspace-pill" id="workspaceBadge" onclick="openWorkspaceModal()" title="Ganti atau Atur Ruang Kerja Pengguna">👤 default-workspace</span>
+                <span class="sync-badge" id="syncBadge" onclick="openWorkspaceModal()" title="Status Sinkronisasi Cloud">⚪ Menghubungkan...</span>
             </div>
-            <p>Akses cepat halaman pekerjaan dengan logo asli &amp; sinkronisasi Cloud</p>
+            <p>Dasbor link pekerjaan multi-pengguna dengan logo asli & sinkronisasi Cloud otomatis</p>
         </div>
         <div class="actions">
-            <button class="btn-secondary" onclick="openCloudModal()" title="Pengaturan Database Supabase">☁️ Supabase</button>
-            <button class="btn-secondary" id="themeBtn" onclick="toggleTheme()" title="Ganti Tema">🌙 Gelap</button>
-            <button class="btn-secondary" id="pinMenuBtn" onclick="openPinModal()" title="Keamanan PIN">🔓 Atur PIN</button>
-            <button class="btn-secondary" onclick="convertAllToAutoLogo()" title="Ubah Semua ke Logo Asli Situs">🌐 Auto-Logo</button>
-            <button class="btn-install" id="installBtn" onclick="installPWA()">📲 Instal Sekarang</button>
-            <button class="btn-secondary" onclick="exportData()" title="Cadangkan ke File">💾 Backup</button>
-            <button class="btn-secondary" onclick="document.getElementById('importFile').click()" title="Pulihkan dari File">📂 Restore</button>
+            <button class="btn-secondary" onclick="openWorkspaceModal()" title="Ganti Pengguna / Ruang Kerja">👥 Ruang Kerja</button>
+            <button class="btn-secondary" id="themeBtn" onclick="toggleTheme()">🌙 Gelap</button>
+            <button class="btn-secondary" onclick="openPinModal()">🔐 PIN</button>
+            <button class="btn-secondary" onclick="autoLogoAll()" title="Ubah semua kartu menjadi logo asli situs">🌐 Auto-Logo</button>
+            <button class="btn-install" id="installBtn" onclick="triggerInstall()">📲 Instal</button>
+            <button class="btn-secondary" onclick="exportData()">💾 Backup</button>
+            <button class="btn-secondary" onclick="document.getElementById('importFile').click()">📂 Restore</button>
             <input type="file" id="importFile" accept=".json" style="display: none" onchange="importData(event)">
-            <button class="btn-primary" onclick="openModal()">+ Tambah Link</button>
+            <button class="btn-primary" onclick="openLinkModal()">+ Tambah Link</button>
         </div>
     </header>
 
     <div class="main-layout">
         <!-- Kolom Kiri: Link Pekerjaan -->
-        <div>
+        <section>
             <div class="controls">
                 <div class="search-box">
                     <input type="text" id="searchInput" placeholder="Cari nama pekerjaan, catatan, atau kategori..." oninput="renderLinks()">
@@ -857,192 +779,173 @@
                 <div class="categories" id="categoryTabs"></div>
             </div>
             <div class="grid" id="linksGrid"></div>
-        </div>
+        </section>
 
         <!-- Kolom Kanan: Daftar Tugas -->
         <aside class="todo-panel">
             <div class="todo-header">
                 <h2>✅ Daftar Tugas</h2>
-                <span class="todo-badge" id="todoCount">0 tersisa</span>
+                <span class="todo-badge" id="todoCountBadge">0 tersisa</span>
             </div>
-
             <form class="todo-form" onsubmit="addTodo(event)">
                 <input type="text" id="todoInput" placeholder="Tulis tugas pekerjaan baru..." required>
-                <div class="todo-form-row">
+                <div class="todo-meta-row">
                     <input type="date" id="todoDueDate" title="Tenggat Waktu">
-                    <select id="todoPriority" title="Prioritas">
+                    <select id="todoPriority">
                         <option value="normal">Prioritas: Normal</option>
                         <option value="urgent">🔥 Mendesak</option>
                     </select>
                 </div>
-                <select id="todoLinkRef" title="Hubungkan ke Link Pekerjaan">
+                <select id="todoLinkedApp">
                     <option value="">-- Hubungkan ke Link (Opsional) --</option>
                 </select>
                 <button type="submit" class="btn-primary" style="justify-content: center;">+ Tambah Tugas</button>
             </form>
-
-            <ul class="todo-list" id="todoList"></ul>
-
+            <div class="todo-list" id="todoList"></div>
             <div class="todo-footer" id="todoFooter" style="display: none;">
-                <button type="button" class="btn-clear" onclick="clearCompletedTodos()">Hapus tugas selesai</button>
+                <button class="btn-danger" style="padding: 6px 10px; font-size: 0.78rem;" onclick="clearCompletedTodos()">🗑️ Hapus yang Selesai</button>
             </div>
         </aside>
     </div>
 </div>
 
-<!-- Modal Tambah/Edit Link -->
+<!-- Modal Tambah / Edit Link -->
 <div class="modal-backdrop" id="linkModal">
     <div class="modal">
-        <h2 id="modalTitle">Tambah Link Pekerjaan</h2>
+        <h2 id="linkModalTitle">Tambah Link Pekerjaan</h2>
         <form id="linkForm" onsubmit="saveLink(event)">
             <input type="hidden" id="linkId">
-            <input type="hidden" id="linkPinned" value="false">
             <div class="form-group">
                 <label for="linkName">Nama Pekerjaan / Aplikasi *</label>
-                <input type="text" id="linkName" placeholder="Contoh: Laporan Bulanan, SIMPKH, Absensi" required>
+                <input type="text" id="linkName" placeholder="Contoh: SIKS NG, My ASN, Laporan Bulanan" required>
             </div>
             <div class="form-group">
                 <label for="linkUrl">Alamat Link (URL) *</label>
-                <input type="text" id="linkUrl" placeholder="Contoh: drive.google.com atau https://..." oninput="updateModalPreview()" required>
+                <input type="text" id="linkUrl" placeholder="Contoh: siks.kemensos.go.id" oninput="updateLogoPreview()" required>
             </div>
             <div class="form-group">
                 <label for="linkNote">Catatan Singkat (Opsional)</label>
-                <input type="text" id="linkNote" placeholder="Contoh: Login email kantor / Buka tiap akhir bulan">
+                <input type="text" id="linkNote" placeholder="Contoh: Login NIP / Buka tiap akhir bulan">
             </div>
             <div class="form-group">
                 <label for="linkCategory">Kategori</label>
-                <input type="text" id="linkCategory" list="categorySuggestions" placeholder="Contoh: Administrasi, Keuangan, Laporan">
+                <input type="text" id="linkCategory" list="categorySuggestions" placeholder="Contoh: Laporan, Administrasi, Umum">
                 <datalist id="categorySuggestions">
                     <option value="Administrasi">
-                    <option value="Keuangan">
                     <option value="Laporan">
+                    <option value="Keuangan">
                     <option value="Komunikasi">
+                    <option value="Umum">
                 </datalist>
             </div>
 
             <div class="form-group">
                 <label>Tampilan Logo / Ikon</label>
+                <div class="logo-tabs">
+                    <button type="button" class="logo-tab active" id="tabAuto" onclick="setLogoMode('auto')">🌐 Logo Asli</button>
+                    <button type="button" class="logo-tab" id="tabEmoji" onclick="setLogoMode('emoji')">🎨 Emoji / Huruf</button>
+                    <button type="button" class="logo-tab" id="tabCustomImg" onclick="setLogoMode('image')">🖼️ Gambar Sendiri</button>
+                </div>
+
                 <div class="logo-preview-box">
-                    <div id="modalLogoPreview" class="app-icon favicon-box" style="margin-bottom: 0; width: 48px; height: 48px; font-size: 1.4rem;">🌐</div>
-                    <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.35;" id="modalLogoHint">
-                        Mengambil logo asli website secara otomatis.
+                    <div class="app-icon" id="modalIconPreview" style="margin-bottom: 0; width: 48px; height: 48px; flex-shrink: 0;">🌐</div>
+                    <div style="font-size: 0.78rem; color: var(--text-secondary);" id="logoPreviewDesc">
+                        Otomatis mengambil ikon asli dari alamat situs di atas.
                     </div>
                 </div>
 
-                <div class="logo-tabs">
-                    <button type="button" class="logo-tab active" id="tabAuto" onclick="setIconMode('auto')">🌐 Logo Asli</button>
-                    <button type="button" class="logo-tab" id="tabCustom" onclick="setIconMode('custom')">🎨 Emoji / Huruf</button>
-                    <button type="button" class="logo-tab" id="tabUpload" onclick="setIconMode('upload')">🖼️ Gambar Sendiri</button>
-                </div>
-
-                <!-- Panel Custom Emoji / Inisial -->
-                <div id="customIconSection" style="display: none;">
-                    <div style="display: grid; grid-template-columns: 1fr 90px; gap: 8px; margin-bottom: 8px;">
-                        <div>
-                            <label style="font-size: 0.75rem;">Ketik Inisial (Maks 3 huruf) / Pilih Emoji</label>
-                            <input type="text" id="customInitialInput" maxlength="3" placeholder="Contoh: SIK" oninput="onInitialInput(this.value)">
-                        </div>
-                        <div>
-                            <label style="font-size: 0.75rem;">Warna Latar</label>
-                            <input type="color" id="linkColor" value="#2563eb" oninput="updateModalPreview()" style="height: 38px; padding: 2px;">
-                        </div>
+                <div id="emojiControls" style="display: none;">
+                    <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                        <input type="text" id="customInitialInput" maxlength="3" placeholder="Inisial (maks 3 huruf, mis: PKH)" oninput="updateLogoPreview()" style="flex: 1;">
+                        <input type="color" id="linkColor" value="#2563eb" onchange="updateLogoPreview()" style="width: 48px; height: 38px; padding: 2px;">
                     </div>
                     <div class="emoji-picker" id="emojiPicker"></div>
                 </div>
 
-                <!-- Panel Upload / URL Gambar -->
-                <div id="uploadIconSection" style="display: none;">
-                    <input type="file" id="logoImageFile" accept="image/*" onchange="handleLogoUpload(event)" style="margin-bottom: 8px;">
-                    <input type="text" id="customLogoUrlInput" placeholder="Atau tempel link gambar logo (https://...)" oninput="onCustomLogoUrlInput(this.value)">
-                    <p class="hint">Pilih file gambar PNG/JPG/SVG dari perangkat Anda agar otomatis dikompresi.</p>
+                <div id="imageControls" style="display: none;">
+                    <input type="file" id="customLogoFile" accept="image/*" onchange="handleLogoUpload(event)" style="margin-bottom: 6px;">
+                    <input type="text" id="customLogoUrl" placeholder="Atau tempel URL gambar logo (https://...)" oninput="updateLogoPreview()">
                 </div>
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn-secondary" onclick="closeModal()">Batal</button>
+                <button type="button" class="btn-secondary" onclick="closeModal('linkModal')">Batal</button>
                 <button type="submit" class="btn-primary">Simpan</button>
             </div>
         </form>
     </div>
 </div>
 
-<!-- Modal Pengaturan Cloud Supabase -->
-<div class="modal-backdrop" id="cloudModal">
+<!-- Modal Ruang Kerja Multi-Pengguna -->
+<div class="modal-backdrop" id="workspaceModal">
     <div class="modal">
-        <h2>☁️ Koneksi Database Supabase</h2>
-        <p class="sub">Hubungkan aplikasi ke proyek Supabase Anda agar seluruh link dan daftar tugas tersinkronisasi otomatis antar HP dan komputer.</p>
-        <form onsubmit="saveCloudConfig(event)">
-            <div class="form-group">
-                <label for="sbUrl">Supabase Project URL</label>
-                <input type="url" id="sbUrl" placeholder="https://xxxxxxxxxxxx.supabase.co" required>
-            </div>
-            <div class="form-group">
-                <label for="sbKey">Supabase Publishable / Anon Key</label>
-                <input type="password" id="sbKey" placeholder="Tempel kunci anon (eyJ...) atau sb_publishable_..." required>
-                <p class="hint">Ambil dari menu <strong>Project Settings → API Keys</strong> di dasbor Supabase Anda.</p>
-            </div>
-            <div class="form-group">
-                <label for="sbWorkspace">Kode Ruang Kerja (Workspace ID)</label>
-                <input type="text" id="sbWorkspace" value="default-workspace" placeholder="default-workspace" required>
-                <p class="hint">Gunakan kode yang sama di semua perangkat Anda untuk berbagi data yang sama.</p>
-            </div>
+        <h2>👥 Ruang Kerja Multi-Pengguna</h2>
+        <div class="error-banner" id="dbErrorBanner"></div>
+        <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.45;">
+            Setiap pengguna cukup memasukkan <strong>Kode Ruang Kerja</strong> masing-masing untuk menyimpan & menyinkronkan link secara otomatis ke Cloud.
+        </p>
 
-            <div id="cloudActionGroup" style="display: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 8px;">
-                <button type="button" class="btn-success" onclick="pushToCloud(true)">⬆️ Unggah Data Lokal ke Cloud</button>
-                <button type="button" class="btn-secondary" onclick="pullFromCloud(true)">⬇️ Muat Ulang dari Cloud</button>
-                <button type="button" class="btn-danger-outline" onclick="disconnectCloud()">Putuskan</button>
-            </div>
+        <div class="form-group">
+            <label for="wsIdInput">Kode Ruang Kerja (Workspace ID) *</label>
+            <input type="text" id="wsIdInput" placeholder="Contoh: default-workspace, tim-garut, budi-pkh">
+            <div class="helper-text">Gunakan kode yang sama di HP & laptop Anda agar datanya otomatis sinkron.</div>
+        </div>
 
-            <div class="modal-footer">
-                <button type="button" class="btn-secondary" onclick="closeCloudModal()">Batal</button>
-                <button type="submit" class="btn-primary">Simpan &amp; Hubungkan</button>
+        <div class="form-group">
+            <label for="wsPassInput">Kata Sandi Ruang Kerja (Opsional)</label>
+            <input type="password" id="wsPassInput" placeholder="Kosongkan jika tanpa sandi">
+            <div class="helper-text">Jika diisi, pengguna lain yang membuka kode ruang kerja ini harus memasukkan sandi yang sama.</div>
+        </div>
+
+        <div id="recentWorkspacesBox" style="margin-bottom: 14px; display: none;">
+            <label style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px;">Riwayat Ruang Kerja di Perangkat Ini:</label>
+            <div id="recentWorkspacesList" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border);">
+            <button type="button" class="btn-secondary" style="font-size: 0.78rem;" onclick="pushToCloud(true)">⬆️ Unggah Lokal ke Cloud</button>
+            <button type="button" class="btn-secondary" style="font-size: 0.78rem;" onclick="pullFromCloud(true)">⬇️ Muat Ulang dari Cloud</button>
+            <button type="button" class="btn-secondary" style="font-size: 0.78rem;" onclick="toggleAdvancedDb()">⚙️ Server DB</button>
+        </div>
+
+        <!-- Pengaturan Server Database -->
+        <div id="advancedDbBox" style="display: none; margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--bg-color); border: 1px solid var(--border);">
+            <div class="form-group">
+                <label for="sbUrlInput">Supabase Project URL</label>
+                <input type="text" id="sbUrlInput" placeholder="https://jodkumaphcmlyrjyztmk.supabase.co">
             </div>
-        </form>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="sbKeyInput">Supabase Publishable / Anon Key</label>
+                <input type="password" id="sbKeyInput" placeholder="Tempel kunci sb_publishable_... atau eyJ...">
+                <div class="helper-text">Salin dari Supabase → Project Settings → API Keys.</div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" onclick="closeModal('workspaceModal')">Batal</button>
+            <button type="button" class="btn-primary" onclick="switchWorkspace()">Masuk & Sinkronkan</button>
+        </div>
     </div>
 </div>
 
 <!-- Modal Pengaturan PIN -->
 <div class="modal-backdrop" id="pinModal">
-    <div class="modal" style="max-width: 380px;">
-        <h2>🔐 Pengaturan Kunci PIN</h2>
-        <form onsubmit="savePinSetting(event)">
-            <div class="form-group">
-                <label for="newPinInput">PIN Baru (4–6 digit angka)</label>
-                <input type="password" id="newPinInput" maxlength="6" inputmode="numeric" placeholder="Masukkan 4-6 digit angka">
-            </div>
-            <div class="modal-footer" style="justify-content: space-between;">
-                <button type="button" class="btn-secondary" id="removePinBtn" onclick="removePin()" style="display: none; color: var(--danger);">Hapus PIN</button>
-                <div style="display: flex; gap: 8px; margin-left: auto;">
-                    <button type="button" class="btn-secondary" onclick="lockNow()" id="lockNowBtn" style="display: none;">Kunci Sekarang</button>
-                    <button type="button" class="btn-secondary" onclick="closePinModal()">Batal</button>
-                    <button type="submit" class="btn-primary">Simpan PIN</button>
-                </div>
-            </div>
-        </form>
-    </div>
-</div>
-
-<!-- Modal Panduan Instalasi PWA -->
-<div class="modal-backdrop" id="installHelpModal">
-    <div class="modal" style="max-width: 440px;">
-        <h2>📲 Cara Memasang Aplikasi ke Perangkat</h2>
-        <p class="sub">Aplikasi ini sudah dilengkapi ikon &amp; konfigurasi PWA penuh. Ikuti langkah singkat berikut jika dialog otomatis browser tidak muncul:</p>
-        <div style="font-size: 0.85rem; line-height: 1.55; color: var(--text-primary); display: flex; flex-direction: column; gap: 10px;">
-            <div style="padding: 10px; border-radius: 10px; background: var(--bg-color); border: 1px solid var(--border);">
-                <strong>💻 Komputer (Chrome / Edge):</strong><br>
-                Klik ikon <strong>Instal (layar dengan panah)</strong> di ujung kanan bilah alamat URL, atau klik menu titik tiga <strong>⋮ → Simpan dan bagikan → Instal halaman sebagai aplikasi...</strong>
-            </div>
-            <div style="padding: 10px; border-radius: 10px; background: var(--bg-color); border: 1px solid var(--border);">
-                <strong>📱 HP Android (Chrome):</strong><br>
-                Ketuk menu titik tiga <strong>⋮</strong> di pojok kanan atas → pilih <strong>Tambahkan ke layar utama (Add to Home screen)</strong> atau <strong>Instal aplikasi</strong>.
-            </div>
-            <div style="padding: 10px; border-radius: 10px; background: var(--bg-color); border: 1px solid var(--border);">
-                <strong>🍎 iPhone / iPad (Safari):</strong><br>
-                Ketuk tombol <strong>Bagikan (Share)</strong> di bagian bawah → pilih <strong>Tambah ke Layar Utama (Add to Home Screen)</strong>.
-            </div>
+    <div class="modal">
+        <h2>🔐 Kunci Layar PIN</h2>
+        <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 14px;">
+            Lindungi daftar link dan tugas Anda dari akses orang lain di perangkat ini.
+        </p>
+        <div class="form-group">
+            <label for="newPinInput">Atur PIN Baru (4–6 digit angka)</label>
+            <input type="password" id="newPinInput" maxlength="6" inputmode="numeric" placeholder="Contoh: 1234">
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-primary" onclick="savePinSetting()">Simpan PIN</button>
+            <button type="button" class="btn-secondary" id="lockNowBtn" onclick="lockAppNow()" style="display: none;">🔒 Kunci Sekarang</button>
+            <button type="button" class="btn-danger" id="removePinBtn" onclick="removePinSetting()" style="display: none;">Hapus PIN</button>
         </div>
         <div class="modal-footer">
-            <button type="button" class="btn-primary" onclick="document.getElementById('installHelpModal').classList.remove('open')">Mengerti</button>
+            <button type="button" class="btn-secondary" onclick="closeModal('pinModal')">Tutup</button>
         </div>
     </div>
 </div>
@@ -1050,20 +953,53 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    // ==========================================
-    // 1. GENERATOR IKON PNG & PWA MANIFEST DINAMIS
-    // ==========================================
-    function generateAppIconDataUrl(size) {
+    // =========================================================================
+    // 1. KONFIGURASI KONEKSI SUPABASE MULTI-PENGGUNA
+    // =========================================================================
+    const DEFAULT_SUPABASE_URL = 'https://jodkumaphcmlyrjyztmk.supabase.co';
+    // Kosongkan jika belum diisi; jika sudah diisi kunci asli Anda di sini, seluruh perangkat akan otomatis terhubung
+    const DEFAULT_SUPABASE_KEY = '';
+
+    function loadSbConfig() {
+        let saved = null;
+        try {
+            saved = JSON.parse(localStorage.getItem('wl_sb_config'));
+        } catch (e) {
+            saved = null;
+        }
+        // Migrasi dari konfigurasi versi lama jika ada
+        let legacy = null;
+        try {
+            legacy = JSON.parse(localStorage.getItem('workLauncherSupabase'));
+        } catch (e) {
+            legacy = null;
+        }
+
+        const url = (saved && saved.url) || (legacy && legacy.url) || DEFAULT_SUPABASE_URL;
+        const key = (saved && saved.key) || (legacy && legacy.key) || DEFAULT_SUPABASE_KEY;
+        const workspaceId = (saved && saved.workspaceId) || (legacy && legacy.workspaceId) || localStorage.getItem('wl_active_workspace') || 'default-workspace';
+        const workspacePass = (saved && saved.workspacePass) || localStorage.getItem('wl_active_ws_pass') || '';
+
+        return { url, key, workspaceId, workspacePass };
+    }
+
+    let sbConfig = loadSbConfig();
+    let recentWorkspaces = JSON.parse(localStorage.getItem('wl_recent_workspaces')) || [sbConfig.workspaceId];
+
+    // =========================================================================
+    // 2. GENERATOR IKON PWA PNG RESOLUSI TINGGI (192x192 & 512x512)
+    // =========================================================================
+    function createAppIconPng(size) {
         const canvas = document.createElement('canvas');
         canvas.width = size;
         canvas.height = size;
         const ctx = canvas.getContext('2d');
 
-        // Latar belakang gradien biru dengan sudut membulat (squircle)
         const radius = size * 0.22;
         const grad = ctx.createLinearGradient(0, 0, size, size);
         grad.addColorStop(0, '#2563eb');
-        grad.addColorStop(1, '#1d4ed8');
+        grad.addColorStop(1, '#4f46e5');
+        ctx.fillStyle = grad;
 
         ctx.beginPath();
         ctx.moveTo(radius, 0);
@@ -1076,112 +1012,42 @@
         ctx.lineTo(0, radius);
         ctx.quadraticCurveTo(0, 0, radius, 0);
         ctx.closePath();
-        ctx.fillStyle = grad;
         ctx.fill();
 
-        // Lingkaran aksen halus di tengah
-        ctx.beginPath();
-        ctx.arc(size * 0.5, size * 0.5, size * 0.36, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-        ctx.fill();
+        ctx.font = `${Math.floor(size * 0.56)}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🚀', size / 2, size / 2 + size * 0.04);
 
-        // Gambar ilustrasi roket & grid ikon putih
-        ctx.save();
-        ctx.translate(size * 0.5, size * 0.5);
-        ctx.rotate(-Math.PI / 4);
-
-        // Badan roket
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.ellipse(0, -size * 0.02, size * 0.13, size * 0.26, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Sayap kiri & kanan roket
-        ctx.fillStyle = '#93c5fd';
-        ctx.beginPath();
-        ctx.moveTo(-size * 0.11, size * 0.08);
-        ctx.lineTo(-size * 0.22, size * 0.22);
-        ctx.lineTo(-size * 0.08, size * 0.19);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(size * 0.11, size * 0.08);
-        ctx.lineTo(size * 0.22, size * 0.22);
-        ctx.lineTo(size * 0.08, size * 0.19);
-        ctx.closePath();
-        ctx.fill();
-
-        // Jendela roket
-        ctx.beginPath();
-        ctx.arc(0, -size * 0.06, size * 0.055, 0, Math.PI * 2);
-        ctx.fillStyle = '#2563eb';
-        ctx.fill();
-
-        // Api pendorong
-        ctx.beginPath();
-        ctx.moveTo(-size * 0.06, size * 0.23);
-        ctx.lineTo(0, size * 0.34);
-        ctx.lineTo(size * 0.06, size * 0.23);
-        ctx.closePath();
-        ctx.fillStyle = '#fbbf24';
-        ctx.fill();
-
-        ctx.restore();
         return canvas.toDataURL('image/png');
     }
 
-    function setupPWA() {
+    function initPwaManifest() {
         try {
-            const icon192 = generateAppIconDataUrl(192);
-            const icon512 = generateAppIconDataUrl(512);
-
-            document.getElementById('faviconLink').href = icon192;
+            const icon192 = createAppIconPng(192);
+            const icon512 = createAppIconPng(512);
             document.getElementById('appleTouchIcon').href = icon192;
 
-            const startUrl = window.location.href.split('#')[0];
-            const manifestObj = {
-                name: "WorkLauncher Pro Cloud",
-                short_name: "WorkLauncher",
-                description: "Dasbor kumpulan link pekerjaan dan daftar tugas tersinkronisasi cloud",
+            const isValidHttp = window.location.protocol.startsWith('http');
+            const startUrl = isValidHttp ? (window.location.origin + window.location.pathname) : './';
+
+            const manifest = {
+                name: 'WorkLauncher Pro Cloud',
+                short_name: 'WorkLauncher',
+                description: 'Dasbor Kumpulan Link Pekerjaan & Daftar Tugas Multi-Pengguna',
                 start_url: startUrl,
-                scope: startUrl.substring(0, startUrl.lastIndexOf('/') + 1) || "./",
-                display: "standalone",
-                background_color: "#f1f5f9",
-                theme_color: "#2563eb",
+                display: 'standalone',
+                background_color: '#f1f5f9',
+                theme_color: '#2563eb',
                 icons: [
-                    {
-                        src: icon192,
-                        sizes: "192x192",
-                        type: "image/png",
-                        purpose: "any maskable"
-                    },
-                    {
-                        src: icon512,
-                        sizes: "512x512",
-                        type: "image/png",
-                        purpose: "any maskable"
-                    }
+                    { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+                    { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
                 ]
             };
-
-            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-            document.getElementById('manifestLink').href = URL.createObjectURL(manifestBlob);
-
-            // Daftarkan Service Worker inline jika protokol mendukung (https / localhost)
-            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-                const swCode = `
-                    self.addEventListener('install', e => self.skipWaiting());
-                    self.addEventListener('activate', e => e.waitUntil(clients.claim()));
-                    self.addEventListener('fetch', e => {
-                        e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-                    });
-                `;
-                const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-            }
-        } catch (err) {
-            console.warn('PWA setup fallback:', err);
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            document.getElementById('dynamicManifest').href = URL.createObjectURL(blob);
+        } catch (e) {
+            console.warn('Manifest init skipped:', e);
         }
     }
 
@@ -1191,43 +1057,49 @@
         deferredPrompt = e;
     });
 
-    async function installPWA() {
+    async function triggerInstall() {
         if (deferredPrompt) {
             deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            if (outcome === 'accepted') {
-                showToast('Aplikasi berhasil diinstal!');
-            }
+            await deferredPrompt.userChoice;
             deferredPrompt = null;
         } else {
-            document.getElementById('installHelpModal').classList.add('open');
+            alert(
+                'Cara Memasang ke Layar Utama:\n\n' +
+                '• Android (Chrome): Ketuk menu titik tiga (⋮) di pojok kanan atas → pilih "Instal aplikasi" atau "Tambahkan ke layar utama".\n' +
+                '• iPhone (Safari): Ketuk ikon Bagikan (kotak panah ke atas) → pilih "Tambah ke Layar Utama".\n' +
+                '• Komputer (Chrome/Edge): Klik ikon Instal di ujung kanan bilah alamat URL.'
+            );
         }
     }
 
-    // ==========================================
-    // 2. STATE & PENYIMPANAN DATA
-    // ==========================================
-    const EMOJIS = ['📊', '📝', '💼', '📁', '📧', '📅', '💰', '🛠️', '🌐', '✅', '📈', '🔒'];
+    // =========================================================================
+    // 3. STATE & PENYIMPANAN PER RUANG KERJA (WORKSPACE)
+    // =========================================================================
+    const EMOJIS = ['💼', '📊', '📝', '📁', '📧', '📅', '💰', '🛠️', '🌐', '✅', '📈', '🏛️'];
     let selectedEmoji = '💼';
-    let currentIconMode = 'auto';
-    let uploadedLogoData = '';
+    let currentLogoMode = 'auto';
+    let uploadedLogoDataUrl = '';
     let activeCategory = 'Semua';
 
     const defaultLinks = [
-        { id: '1', name: 'Google Drive Kerja', url: 'https://drive.google.com', category: 'Administrasi', note: 'Dokumen & arsip tim', iconMode: 'auto', icon: '📁', color: '#0f9d58', pinned: true },
-        { id: '2', name: 'Email Kantor', url: 'https://mail.google.com', category: 'Komunikasi', note: 'Cek surat masuk harian', iconMode: 'auto', icon: '📧', color: '#ea4335', pinned: true },
-        { id: '3', name: 'Spreadsheet Laporan', url: 'https://sheets.google.com', category: 'Laporan', note: 'Rekap bulanan', iconMode: 'auto', icon: '📊', color: '#10b981', pinned: false },
-        { id: '4', name: 'Kalender Jadwal', url: 'https://calendar.google.com', category: 'Umum', note: 'Jadwal rapat', iconMode: 'auto', icon: '📅', color: '#2563eb', pinned: false }
+        { id: '1', name: 'Google Drive Kerja', url: 'https://drive.google.com', note: 'Dokumen & Arsip', category: 'Administrasi', iconMode: 'auto', icon: '📁', color: '#0f9d58', pinned: true },
+        { id: '2', name: 'Kalender Jadwal', url: 'https://calendar.google.com', note: 'Agenda Kegiatan', category: 'Umum', iconMode: 'auto', icon: '📅', color: '#2563eb', pinned: false }
     ];
 
-    const defaultTodos = [
-        { id: 't1', text: 'Cek email masuk pagi ini', completed: false, dueDate: '', priority: 'urgent', linkId: '2' },
-        { id: 't2', text: 'Perbarui data di Spreadsheet Laporan', completed: false, dueDate: '', priority: 'normal', linkId: '3' }
-    ];
+    function getStorageKey(type) {
+        return `wl_${type}_${sbConfig.workspaceId}`;
+    }
 
-    let links = JSON.parse(localStorage.getItem('workLauncherLinks')) || defaultLinks;
-    let todos = JSON.parse(localStorage.getItem('workLauncherTodos')) || defaultTodos;
-    let cloudConfig = JSON.parse(localStorage.getItem('workLauncherCloud')) || null;
+    let links = JSON.parse(localStorage.getItem(getStorageKey('links'))) ||
+                JSON.parse(localStorage.getItem('workLauncherLinks')) || defaultLinks;
+    let todos = JSON.parse(localStorage.getItem(getStorageKey('todos'))) ||
+                JSON.parse(localStorage.getItem('workLauncherTodos')) || [];
+
+    function saveLocalState() {
+        localStorage.setItem(getStorageKey('links'), JSON.stringify(links));
+        localStorage.setItem(getStorageKey('todos'), JSON.stringify(todos));
+        pushToCloud(false);
+    }
 
     function showToast(msg) {
         const toast = document.getElementById('toast');
@@ -1242,234 +1114,268 @@
         return div.innerHTML;
     }
 
-    function getFaviconUrl(url) {
+    // =========================================================================
+    // 4. SINKRONISASI CLOUD SUPABASE MULTI-PENGGUNA (PERBAIKAN HEADER AUTH)
+    // =========================================================================
+    function updateSyncBadge(status, text) {
+        const badge = document.getElementById('syncBadge');
+        badge.className = 'sync-badge ' + status;
+        badge.textContent = text;
+        document.getElementById('workspaceBadge').textContent = '👤 ' + sbConfig.workspaceId;
+    }
+
+    function setDbErrorBanner(msg) {
+        const banner = document.getElementById('dbErrorBanner');
+        if (msg) {
+            banner.textContent = msg;
+            banner.style.display = 'block';
+        } else {
+            banner.textContent = '';
+            banner.style.display = 'none';
+        }
+    }
+
+    function getSupabaseHeaders() {
+        const cleanKey = (sbConfig.key || '').trim();
+        const headers = {
+            'apikey': cleanKey,
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+        };
+        // Hanya kirim Bearer Authorization jika kunci berformat JWT (eyJ...)
+        // Kunci sb_publishable_... cukup memakai header apikey agar tidak ditolak PostgREST (401)
+        if (cleanKey.startsWith('eyJ')) {
+            headers['Authorization'] = 'Bearer ' + cleanKey;
+        }
+        return headers;
+    }
+
+    function serializeTodosForCloud() {
+        const cleanTodos = Array.isArray(todos) ? [...todos] : [];
+        if (sbConfig.workspacePass) {
+            cleanTodos.push({ id: '__meta_pass__', __wsPass: sbConfig.workspacePass });
+        }
+        return cleanTodos;
+    }
+
+    function parseTodosFromCloud(rawTodos) {
+        if (!Array.isArray(rawTodos)) return { list: [], pass: '' };
+        let pass = '';
+        const list = [];
+        rawTodos.forEach(item => {
+            if (item && item.id === '__meta_pass__') {
+                pass = item.__wsPass || '';
+            } else if (item) {
+                list.push(item);
+            }
+        });
+        return { list, pass };
+    }
+
+    async function pullFromCloud(manual = false) {
+        if (!sbConfig.url || !sbConfig.key) {
+            updateSyncBadge('warn', '⚙️ Klik Atur Kunci DB');
+            if (manual) {
+                setDbErrorBanner('Supabase API Key belum diisi. Klik "⚙️ Server DB" di bawah untuk menempelkan Publishable / Anon Key proyek Anda.');
+                document.getElementById('advancedDbBox').style.display = 'block';
+                openWorkspaceModal();
+            }
+            return;
+        }
+
+        updateSyncBadge('', '🔄 Menyinkronkan...');
+        setDbErrorBanner('');
+
         try {
-            const normalized = /^https?:\/\//i.test(url) ? url : 'https://' + url;
-            const domain = new URL(normalized).hostname;
+            const baseUrl = sbConfig.url.trim().replace(/\/$/, '');
+            const endpoint = `${baseUrl}/rest/v1/worklauncher_state?workspace_id=eq.${encodeURIComponent(sbConfig.workspaceId)}&select=*`;
+            const res = await fetch(endpoint, { headers: getSupabaseHeaders() });
+
+            if (!res.ok) {
+                const errBody = await res.text();
+                throw new Error(`HTTP ${res.status}: ${errBody || res.statusText}`);
+            }
+
+            const rows = await res.json();
+
+            if (rows && rows.length > 0) {
+                const cloudData = rows[0];
+                const parsedTodos = parseTodosFromCloud(cloudData.todos);
+
+                if (parsedTodos.pass && parsedTodos.pass !== (sbConfig.workspacePass || '')) {
+                    updateSyncBadge('err', '🔒 Sandi Ruang Kerja Salah');
+                    setDbErrorBanner(`Ruang kerja "${sbConfig.workspaceId}" dilindungi kata sandi. Masukkan kata sandi yang sesuai.`);
+                    openWorkspaceModal();
+                    return;
+                }
+
+                links = Array.isArray(cloudData.links) ? cloudData.links : [];
+                todos = parsedTodos.list;
+                localStorage.setItem(getStorageKey('links'), JSON.stringify(links));
+                localStorage.setItem(getStorageKey('todos'), JSON.stringify(todos));
+                renderAll();
+                updateSyncBadge('ok', '🟢 Tersinkron Cloud');
+                if (manual) showToast(`Data ruang kerja "${sbConfig.workspaceId}" berhasil dimuat!`);
+            } else {
+                if (!localStorage.getItem(getStorageKey('links')) && !localStorage.getItem('workLauncherLinks')) {
+                    links = [...defaultLinks];
+                    todos = [];
+                }
+                renderAll();
+                await pushToCloud(false);
+                if (manual) showToast(`Ruang kerja baru "${sbConfig.workspaceId}" siap digunakan!`);
+            }
+        } catch (err) {
+            console.error('Pull error:', err);
+            updateSyncBadge('err', '🔴 Koneksi Error');
+            setDbErrorBanner(`Gagal terhubung ke Supabase (${err.message}). Pastikan Project URL & API Key pada menu "⚙️ Server DB" sudah benar.`);
+            if (manual) {
+                document.getElementById('advancedDbBox').style.display = 'block';
+                showToast('Gagal terhubung ke server Cloud. Cek detail di modal Ruang Kerja.');
+            }
+        }
+    }
+
+    async function pushToCloud(manual = false) {
+        if (!sbConfig.url || !sbConfig.key) {
+            updateSyncBadge('warn', '⚙️ Mode Lokal (Belum Set Key)');
+            return;
+        }
+        try {
+            const baseUrl = sbConfig.url.trim().replace(/\/$/, '');
+            const endpoint = `${baseUrl}/rest/v1/worklauncher_state?on_conflict=workspace_id`;
+            const payload = {
+                workspace_id: sbConfig.workspaceId,
+                links: links,
+                todos: serializeTodosForCloud(),
+                updated_at: new Date().toISOString()
+            };
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: getSupabaseHeaders(),
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+                const errBody = await res.text();
+                throw new Error(`HTTP ${res.status}: ${errBody || res.statusText}`);
+            }
+            updateSyncBadge('ok', '🟢 Tersinkron Cloud');
+            setDbErrorBanner('');
+            if (manual) showToast('Data berhasil diunggah ke Cloud!');
+        } catch (err) {
+            console.error('Push error:', err);
+            updateSyncBadge('warn', '🟠 Gagal Sinkron');
+            setDbErrorBanner(`Gagal menyimpan ke Cloud (${err.message}). Periksa API Key atau koneksi internet.`);
+            if (manual) showToast('Gagal mengunggah ke Cloud.');
+        }
+    }
+
+    function openWorkspaceModal() {
+        document.getElementById('wsIdInput').value = sbConfig.workspaceId;
+        document.getElementById('wsPassInput').value = sbConfig.workspacePass || '';
+        document.getElementById('sbUrlInput').value = sbConfig.url || DEFAULT_SUPABASE_URL;
+        document.getElementById('sbKeyInput').value = sbConfig.key || '';
+        if (!sbConfig.key) {
+            document.getElementById('advancedDbBox').style.display = 'block';
+        }
+        renderRecentWorkspaces();
+        document.getElementById('workspaceModal').classList.add('open');
+    }
+
+    function renderRecentWorkspaces() {
+        const box = document.getElementById('recentWorkspacesBox');
+        const list = document.getElementById('recentWorkspacesList');
+        if (!recentWorkspaces.length) {
+            box.style.display = 'none';
+            return;
+        }
+        box.style.display = 'block';
+        list.innerHTML = '';
+        recentWorkspaces.forEach(ws => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cat-pill' + (ws === sbConfig.workspaceId ? ' active' : '');
+            btn.style.padding = '5px 10px';
+            btn.style.fontSize = '0.76rem';
+            btn.textContent = '👤 ' + ws;
+            btn.onclick = () => {
+                document.getElementById('wsIdInput').value = ws;
+            };
+            list.appendChild(btn);
+        });
+    }
+
+    function toggleAdvancedDb() {
+        const box = document.getElementById('advancedDbBox');
+        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function switchWorkspace() {
+        const rawWs = document.getElementById('wsIdInput').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-');
+        const wsId = rawWs || 'default-workspace';
+        const wsPass = document.getElementById('wsPassInput').value.trim();
+        const customUrl = document.getElementById('sbUrlInput').value.trim() || DEFAULT_SUPABASE_URL;
+        const customKey = document.getElementById('sbKeyInput').value.trim();
+
+        sbConfig = {
+            url: customUrl,
+            key: customKey,
+            workspaceId: wsId,
+            workspacePass: wsPass
+        };
+
+        localStorage.setItem('wl_sb_config', JSON.stringify(sbConfig));
+        localStorage.setItem('wl_active_workspace', wsId);
+        localStorage.setItem('wl_active_ws_pass', wsPass);
+
+        if (!recentWorkspaces.includes(wsId)) {
+            recentWorkspaces.unshift(wsId);
+            recentWorkspaces = recentWorkspaces.slice(0, 8);
+            localStorage.setItem('wl_recent_workspaces', JSON.stringify(recentWorkspaces));
+        }
+
+        const cachedLinks = localStorage.getItem(getStorageKey('links'));
+        const cachedTodos = localStorage.getItem(getStorageKey('todos'));
+        links = cachedLinks ? JSON.parse(cachedLinks) : [];
+        todos = cachedTodos ? JSON.parse(cachedTodos) : [];
+        renderAll();
+
+        closeModal('workspaceModal');
+        await pullFromCloud(true);
+    }
+
+    // =========================================================================
+    // 5. PENGELOLAAN LOGO & KARTU LINK PEKERJAAN
+    // =========================================================================
+    function getFaviconUrl(siteUrl) {
+        try {
+            const fullUrl = /^https?:\/\//i.test(siteUrl) ? siteUrl : 'https://' + siteUrl;
+            const domain = new URL(fullUrl).hostname;
             return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=128`;
         } catch (e) {
             return '';
         }
     }
 
-    // ==========================================
-    // 3. SINKRONISASI CLOUD SUPABASE
-    // ==========================================
-    function setSyncBadge(state, text) {
-        const badge = document.getElementById('syncStatusBadge');
-        badge.className = 'sync-badge ' + state;
-        badge.textContent = text;
-    }
-
-    async function saveAllData(skipCloud = false) {
-        localStorage.setItem('workLauncherLinks', JSON.stringify(links));
-        localStorage.setItem('workLauncherTodos', JSON.stringify(todos));
-
-        if (!skipCloud && cloudConfig && cloudConfig.url && cloudConfig.key) {
-            await pushToCloud(false);
+    function renderIconHtml(link) {
+        const mode = link.iconMode || 'auto';
+        if (mode === 'image' && link.customImage) {
+            return `<div class="app-icon favicon-mode"><img src="${escapeHtml(link.customImage)}" alt="logo" onerror="this.parentElement.innerHTML='${escapeHtml(link.icon || '🔗')}'"></div>`;
         }
-    }
-
-    async function pushToCloud(notify = false) {
-        if (!cloudConfig || !cloudConfig.url || !cloudConfig.key) return false;
-        setSyncBadge('', '🔄 Menyinkronkan...');
-        try {
-            const endpoint = `${cloudConfig.url.replace(/\/$/, '')}/rest/v1/worklauncher_state?on_conflict=workspace_id`;
-            const res = await fetch(endpoint, {
-                method: 'POST',
-                headers: {
-                    'apikey': cloudConfig.key,
-                    'Authorization': 'Bearer ' + cloudConfig.key,
-                    'Content-Type': 'application/json',
-                    'Prefer': 'resolution=merge-duplicates,return=minimal'
-                },
-                body: JSON.stringify({
-                    workspace_id: cloudConfig.workspace || 'default-workspace',
-                    links: links,
-                    todos: todos,
-                    updated_at: new Date().toISOString()
-                })
-            });
-
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            setSyncBadge('synced', '🟢 Tersinkron Cloud');
-            if (notify) showToast('Data berhasil diunggah ke Supabase!');
-            return true;
-        } catch (err) {
-            setSyncBadge('warn', '🟠 Gagal Sinkron');
-            if (notify) showToast('Gagal mengunggah ke Supabase. Pastikan tabel SQL sudah dibuat.');
-            return false;
-        }
-    }
-
-    async function pullFromCloud(notify = false) {
-        if (!cloudConfig || !cloudConfig.url || !cloudConfig.key) return false;
-        setSyncBadge('', '🔄 Memuat Cloud...');
-        try {
-            const ws = encodeURIComponent(cloudConfig.workspace || 'default-workspace');
-            const endpoint = `${cloudConfig.url.replace(/\/$/, '')}/rest/v1/worklauncher_state?workspace_id=eq.${ws}&select=*`;
-            const res = await fetch(endpoint, {
-                headers: {
-                    'apikey': cloudConfig.key,
-                    'Authorization': 'Bearer ' + cloudConfig.key
-                }
-            });
-
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const rows = await res.json();
-
-            if (Array.isArray(rows) && rows.length > 0) {
-                if (Array.isArray(rows[0].links)) links = rows[0].links;
-                if (Array.isArray(rows[0].todos)) todos = rows[0].todos;
-                localStorage.setItem('workLauncherLinks', JSON.stringify(links));
-                localStorage.setItem('workLauncherTodos', JSON.stringify(todos));
-                renderCategories();
-                renderLinks();
-                renderTodoLinkOptions();
-                renderTodos();
-                setSyncBadge('synced', '🟢 Tersinkron Cloud');
-                if (notify) showToast('Data terbaru dimuat dari Supabase!');
-            } else {
-                // Workspace baru di cloud -> unggah data lokal pertama kali
-                await pushToCloud(false);
-                if (notify) showToast('Terhubung ke ruang kerja baru di Supabase!');
+        if (mode === 'auto') {
+            const fav = getFaviconUrl(link.url);
+            if (fav) {
+                return `<div class="app-icon favicon-mode"><img src="${fav}" alt="logo" onerror="this.parentElement.classList.remove('favicon-mode');this.parentElement.style.backgroundColor='${link.color || '#2563eb'}';this.parentElement.textContent='${escapeHtml(link.icon || '🔗')}'"></div>`;
             }
-            return true;
-        } catch (err) {
-            setSyncBadge('error', '🔴 Koneksi Error');
-            if (notify) showToast('Gagal terhubung ke Supabase. Periksa URL & API Key Anda.');
-            return false;
         }
+        const label = link.initial ? escapeHtml(link.initial) : escapeHtml(link.icon || '💼');
+        return `<div class="app-icon" style="background-color: ${link.color || '#2563eb'}">${label}</div>`;
     }
 
-    function openCloudModal() {
-        const modal = document.getElementById('cloudModal');
-        const actionGroup = document.getElementById('cloudActionGroup');
-        if (cloudConfig) {
-            document.getElementById('sbUrl').value = cloudConfig.url || '';
-            document.getElementById('sbKey').value = cloudConfig.key || '';
-            document.getElementById('sbWorkspace').value = cloudConfig.workspace || 'default-workspace';
-            actionGroup.style.display = 'flex';
-        } else {
-            document.getElementById('sbUrl').value = '';
-            document.getElementById('sbKey').value = '';
-            document.getElementById('sbWorkspace').value = 'default-workspace';
-            actionGroup.style.display = 'none';
-        }
-        modal.classList.add('open');
-    }
-
-    function closeCloudModal() {
-        document.getElementById('cloudModal').classList.remove('open');
-    }
-
-    async function saveCloudConfig(e) {
-        e.preventDefault();
-        const url = document.getElementById('sbUrl').value.trim().replace(/\/$/, '');
-        const key = document.getElementById('sbKey').value.trim();
-        const workspace = document.getElementById('sbWorkspace').value.trim() || 'default-workspace';
-
-        cloudConfig = { url, key, workspace };
-        localStorage.setItem('workLauncherCloud', JSON.stringify(cloudConfig));
-
-        const ok = await pullFromCloud(true);
-        if (ok) {
-            document.getElementById('cloudActionGroup').style.display = 'flex';
-            closeCloudModal();
-        }
-    }
-
-    function disconnectCloud() {
-        localStorage.removeItem('workLauncherCloud');
-        cloudConfig = null;
-        setSyncBadge('', '⚪ Mode Lokal');
-        closeCloudModal();
-        showToast('Koneksi Supabase diputuskan.');
-    }
-
-    // ==========================================
-    // 4. TEMA & KEAMANAN PIN
-    // ==========================================
-    function initTheme() {
-        const saved = localStorage.getItem('workLauncherTheme') || 'light';
-        document.documentElement.setAttribute('data-theme', saved);
-        document.getElementById('themeBtn').textContent = saved === 'dark' ? '☀️ Terang' : '🌙 Gelap';
-    }
-
-    function toggleTheme() {
-        const current = document.documentElement.getAttribute('data-theme');
-        const next = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('workLauncherTheme', next);
-        document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️ Terang' : '🌙 Gelap';
-    }
-
-    function checkPinOnLoad() {
-        const pin = localStorage.getItem('workLauncherPin');
-        if (pin) {
-            document.getElementById('pinMenuBtn').textContent = '🔐 PIN Aktif';
-            document.getElementById('lockScreen').classList.add('active');
-        }
-    }
-
-    function unlockApp(e) {
-        e.preventDefault();
-        const input = document.getElementById('pinUnlockInput').value;
-        const savedPin = localStorage.getItem('workLauncherPin');
-        if (input === savedPin) {
-            document.getElementById('lockScreen').classList.remove('active');
-            document.getElementById('pinUnlockInput').value = '';
-        } else {
-            showToast('PIN salah!');
-            document.getElementById('pinUnlockInput').value = '';
-        }
-    }
-
-    function openPinModal() {
-        const pin = localStorage.getItem('workLauncherPin');
-        document.getElementById('newPinInput').value = '';
-        document.getElementById('removePinBtn').style.display = pin ? 'inline-flex' : 'none';
-        document.getElementById('lockNowBtn').style.display = pin ? 'inline-flex' : 'none';
-        document.getElementById('pinModal').classList.add('open');
-    }
-
-    function closePinModal() {
-        document.getElementById('pinModal').classList.remove('open');
-    }
-
-    function savePinSetting(e) {
-        e.preventDefault();
-        const pin = document.getElementById('newPinInput').value.trim();
-        if (!/^\d{4,6}$/.test(pin)) {
-            showToast('PIN harus berupa 4 sampai 6 digit angka.');
-            return;
-        }
-        localStorage.setItem('workLauncherPin', pin);
-        document.getElementById('pinMenuBtn').textContent = '🔐 PIN Aktif';
-        closePinModal();
-        showToast('Kunci PIN berhasil disimpan!');
-    }
-
-    function removePin() {
-        localStorage.removeItem('workLauncherPin');
-        document.getElementById('pinMenuBtn').textContent = '🔓 Atur PIN';
-        closePinModal();
-        showToast('Kunci PIN dihapus.');
-    }
-
-    function lockNow() {
-        closePinModal();
-        document.getElementById('lockScreen').classList.add('active');
-    }
-
-    // ==========================================
-    // 5. KARTU LINK & LOGO KUSTOM
-    // ==========================================
     function renderCategories() {
         const categories = ['Semua', ...new Set(links.map(l => l.category || 'Umum'))];
         const container = document.getElementById('categoryTabs');
         container.innerHTML = '';
-
         if (!categories.includes(activeCategory)) activeCategory = 'Semua';
 
         categories.forEach(cat => {
@@ -1485,29 +1391,13 @@
         });
     }
 
-    function renderIconHtml(link) {
-        const mode = link.iconMode || 'auto';
-        if (mode === 'upload' && link.customLogo) {
-            return `<div class="app-icon favicon-box"><img src="${escapeHtml(link.customLogo)}" alt="${escapeHtml(link.name)}"></div>`;
-        }
-        if (mode === 'custom') {
-            return `<div class="app-icon" style="background-color: ${link.color || '#2563eb'}">${escapeHtml(link.icon || '💼')}</div>`;
-        }
-        const fav = getFaviconUrl(link.url);
-        const fallback = escapeHtml(link.icon || link.name.substring(0, 2).toUpperCase());
-        return `
-            <div class="app-icon favicon-box">
-                <img src="${fav}" alt="${escapeHtml(link.name)}" onerror="this.style.display='none'; this.parentElement.style.backgroundColor='${link.color || '#2563eb'}'; this.parentElement.classList.remove('favicon-box'); this.parentElement.textContent='${fallback}';">
-            </div>
-        `;
-    }
-
     function renderLinks() {
         const grid = document.getElementById('linksGrid');
         const query = document.getElementById('searchInput').value.toLowerCase();
         grid.innerHTML = '';
 
         const sorted = [...links].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
         const filtered = sorted.filter(link => {
             const matchesCat = activeCategory === 'Semua' || (link.category || 'Umum') === activeCategory;
             const matchesQuery = link.name.toLowerCase().includes(query) ||
@@ -1517,67 +1407,63 @@
         });
 
         if (filtered.length === 0) {
-            grid.innerHTML = `
-                <div class="empty-state">
-                    <p style="font-size: 2rem; margin-bottom: 8px;">🔍</p>
-                    <p>Tidak ada link pekerjaan yang ditemukan.</p>
-                </div>
-            `;
+            grid.innerHTML = `<div class="empty-state"><p style="font-size: 2rem; margin-bottom: 8px;">🔍</p><p>Belum ada link pekerjaan di kategori ini.</p></div>`;
             return;
         }
 
         filtered.forEach(link => {
             const card = document.createElement('div');
             card.className = `app-card ${link.pinned ? 'pinned' : ''}`;
-            card.onclick = (e) => {
-                if (e.target.closest('button')) return;
-                window.open(link.url, '_blank', 'noopener,noreferrer');
-            };
 
             card.innerHTML = `
-                <button type="button" class="pin-btn" title="${link.pinned ? 'Lepas Sematan' : 'Sematkan di Atas'}" onclick="togglePin(event, '${link.id}')">📌</button>
+                <button type="button" class="pin-btn" title="${link.pinned ? 'Lepas Sematan' : 'Sematkan di Atas'}" onclick="togglePin('${link.id}')">📌</button>
                 <div class="card-actions">
-                    <button type="button" class="icon-btn" title="Geser Kiri" onclick="moveLink(event, '${link.id}', -1)">◀</button>
-                    <button type="button" class="icon-btn" title="Geser Kanan" onclick="moveLink(event, '${link.id}', 1)">▶</button>
-                    <button type="button" class="icon-btn" title="Edit" onclick="editLink(event, '${link.id}')">✏️</button>
-                    <button type="button" class="icon-btn delete" title="Hapus" onclick="deleteLink(event, '${link.id}')">🗑️</button>
+                    <button type="button" class="icon-btn" title="Geser Kiri" onclick="moveLink('${link.id}', -1)">◀</button>
+                    <button type="button" class="icon-btn" title="Geser Kanan" onclick="moveLink('${link.id}', 1)">▶</button>
+                    <button type="button" class="icon-btn" title="Edit" onclick="editLink('${link.id}')">✏️</button>
+                    <button type="button" class="icon-btn delete" title="Hapus" onclick="deleteLink('${link.id}')">🗑️</button>
                 </div>
-                ${renderIconHtml(link)}
-                <div class="app-title">${escapeHtml(link.name)}</div>
-                ${link.note ? `<div class="app-note">${escapeHtml(link.note)}</div>` : ''}
-                <div class="app-cat">${escapeHtml(link.category || 'Umum')}</div>
+                <div class="card-clickable" onclick="openExternalUrl('${escapeHtml(link.url)}')">
+                    ${renderIconHtml(link)}
+                    <div class="app-title">${escapeHtml(link.name)}</div>
+                    ${link.note ? `<div class="app-note">${escapeHtml(link.note)}</div>` : ''}
+                    <div class="app-cat">${escapeHtml(link.category || 'Umum')}</div>
+                </div>
             `;
             grid.appendChild(card);
         });
     }
 
-    function togglePin(e, id) {
-        e.stopPropagation();
-        const link = links.find(l => l.id === id);
-        if (link) {
-            link.pinned = !link.pinned;
-            saveAllData();
+    function openExternalUrl(url) {
+        const finalUrl = /^https?:\/\//i.test(url) ? url : 'https://' + url;
+        window.open(finalUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function togglePin(id) {
+        const idx = links.findIndex(l => l.id === id);
+        if (idx !== -1) {
+            links[idx].pinned = !links[idx].pinned;
+            saveLocalState();
             renderLinks();
         }
     }
 
-    function moveLink(e, id, dir) {
-        e.stopPropagation();
+    function moveLink(id, dir) {
         const idx = links.findIndex(l => l.id === id);
-        const target = idx + dir;
-        if (idx === -1 || target < 0 || target >= links.length) return;
+        const targetIdx = idx + dir;
+        if (idx < 0 || targetIdx < 0 || targetIdx >= links.length) return;
         const temp = links[idx];
-        links[idx] = links[target];
-        links[target] = temp;
-        saveAllData();
+        links[idx] = links[targetIdx];
+        links[targetIdx] = temp;
+        saveLocalState();
         renderLinks();
     }
 
-    function convertAllToAutoLogo() {
+    function autoLogoAll() {
         links = links.map(l => ({ ...l, iconMode: 'auto' }));
-        saveAllData();
+        saveLocalState();
         renderLinks();
-        showToast('Semua kartu diubah ke mode Logo Asli situs!');
+        showToast('Seluruh kartu diperbarui ke mode Logo Asli Situs!');
     }
 
     function initEmojiPicker() {
@@ -1591,150 +1477,140 @@
                 selectedEmoji = emoji;
                 document.getElementById('customInitialInput').value = '';
                 initEmojiPicker();
-                updateModalPreview();
+                updateLogoPreview();
             };
             container.appendChild(btn);
         });
     }
 
-    function setIconMode(mode) {
-        currentIconMode = mode;
+    function setLogoMode(mode) {
+        currentLogoMode = mode;
         document.getElementById('tabAuto').classList.toggle('active', mode === 'auto');
-        document.getElementById('tabCustom').classList.toggle('active', mode === 'custom');
-        document.getElementById('tabUpload').classList.toggle('active', mode === 'upload');
+        document.getElementById('tabEmoji').classList.toggle('active', mode === 'emoji');
+        document.getElementById('tabCustomImg').classList.toggle('active', mode === 'image');
 
-        document.getElementById('customIconSection').style.display = mode === 'custom' ? 'block' : 'none';
-        document.getElementById('uploadIconSection').style.display = mode === 'upload' ? 'block' : 'none';
-        updateModalPreview();
+        document.getElementById('emojiControls').style.display = mode === 'emoji' ? 'block' : 'none';
+        document.getElementById('imageControls').style.display = mode === 'image' ? 'block' : 'none';
+        updateLogoPreview();
     }
 
-    function onInitialInput(val) {
-        if (val.trim()) {
-            selectedEmoji = val.trim().toUpperCase();
+    function updateLogoPreview() {
+        const preview = document.getElementById('modalIconPreview');
+        const desc = document.getElementById('logoPreviewDesc');
+        const urlVal = document.getElementById('linkUrl').value.trim();
+        const color = document.getElementById('linkColor').value;
+        const initial = document.getElementById('customInitialInput').value.trim().toUpperCase();
+        const imgUrl = document.getElementById('customLogoUrl').value.trim() || uploadedLogoDataUrl;
+
+        preview.className = 'app-icon';
+        preview.style.backgroundColor = color;
+
+        if (currentLogoMode === 'auto') {
+            desc.textContent = 'Otomatis mengambil ikon asli dari alamat situs di atas.';
+            const fav = urlVal ? getFaviconUrl(urlVal) : '';
+            if (fav) {
+                preview.classList.add('favicon-mode');
+                preview.innerHTML = `<img src="${fav}" alt="preview">`;
+            } else {
+                preview.textContent = '🌐';
+            }
+        } else if (currentLogoMode === 'emoji') {
+            desc.textContent = 'Menampilkan emoji atau maksimal 3 huruf inisial dengan warna pilihan.';
+            preview.textContent = initial || selectedEmoji;
         } else {
-            selectedEmoji = '💼';
+            desc.textContent = 'Menampilkan gambar logo yang diunggah atau dari URL gambar.';
+            if (imgUrl) {
+                preview.classList.add('favicon-mode');
+                preview.innerHTML = `<img src="${escapeHtml(imgUrl)}" alt="custom">`;
+            } else {
+                preview.textContent = '🖼️';
+            }
         }
-        initEmojiPicker();
-        updateModalPreview();
     }
 
-    function onCustomLogoUrlInput(val) {
-        uploadedLogoData = val.trim();
-        updateModalPreview();
-    }
-
-    function handleLogoUpload(event) {
-        const file = event.target.files[0];
+    function handleLogoUpload(e) {
+        const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = function(e) {
+        reader.onload = function(ev) {
             const img = new Image();
             img.onload = function() {
-                const canvas = document.createElement('canvas');
-                canvas.width = 96;
-                canvas.height = 96;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, 96, 96);
-                uploadedLogoData = canvas.toDataURL('image/png', 0.85);
-                document.getElementById('customLogoUrlInput').value = '';
-                updateModalPreview();
+                const c = document.createElement('canvas');
+                c.width = 96;
+                c.height = 96;
+                c.getContext('2d').drawImage(img, 0, 0, 96, 96);
+                uploadedLogoDataUrl = c.toDataURL('image/png', 0.85);
+                document.getElementById('customLogoUrl').value = '';
+                updateLogoPreview();
             };
-            img.src = e.target.result;
+            img.src = ev.target.result;
         };
         reader.readAsDataURL(file);
     }
 
-    function updateModalPreview() {
-        const preview = document.getElementById('modalLogoPreview');
-        const hint = document.getElementById('modalLogoHint');
-        const url = document.getElementById('linkUrl').value.trim();
-        const color = document.getElementById('linkColor').value;
-
-        if (currentIconMode === 'auto') {
-            preview.className = 'app-icon favicon-box';
-            preview.style.backgroundColor = '#ffffff';
-            const fav = getFaviconUrl(url);
-            preview.innerHTML = fav ? `<img src="${fav}" onerror="this.parentElement.textContent='🌐'">` : '🌐';
-            hint.textContent = 'Mengambil logo asli website secara otomatis.';
-        } else if (currentIconMode === 'custom') {
-            preview.className = 'app-icon';
-            preview.style.backgroundColor = color;
-            preview.textContent = selectedEmoji || '💼';
-            hint.textContent = 'Menggunakan emoji atau teks inisial dengan warna pilihan.';
-        } else {
-            preview.className = 'app-icon favicon-box';
-            preview.style.backgroundColor = '#ffffff';
-            preview.innerHTML = uploadedLogoData ? `<img src="${escapeHtml(uploadedLogoData)}">` : '🖼️';
-            hint.textContent = 'Menggunakan gambar logo yang Anda unggah sendiri.';
-        }
-    }
-
-    function openModal(link = null) {
-        const modal = document.getElementById('linkModal');
+    function openLinkModal(link = null) {
         document.getElementById('linkForm').reset();
-        uploadedLogoData = '';
-
+        uploadedLogoDataUrl = '';
         if (link) {
-            document.getElementById('modalTitle').textContent = 'Edit Link Pekerjaan';
+            document.getElementById('linkModalTitle').textContent = 'Edit Link Pekerjaan';
             document.getElementById('linkId').value = link.id;
-            document.getElementById('linkPinned').value = link.pinned ? 'true' : 'false';
             document.getElementById('linkName').value = link.name;
             document.getElementById('linkUrl').value = link.url;
             document.getElementById('linkNote').value = link.note || '';
             document.getElementById('linkCategory').value = link.category || '';
             document.getElementById('linkColor').value = link.color || '#2563eb';
+            document.getElementById('customInitialInput').value = link.initial || '';
             selectedEmoji = link.icon || '💼';
-            if (selectedEmoji.length <= 3 && !EMOJIS.includes(selectedEmoji)) {
-                document.getElementById('customInitialInput').value = selectedEmoji;
+            if (link.iconMode === 'image' && link.customImage) {
+                uploadedLogoDataUrl = link.customImage;
+                if (link.customImage.startsWith('http')) {
+                    document.getElementById('customLogoUrl').value = link.customImage;
+                }
             }
-            uploadedLogoData = link.customLogo || '';
-            if (uploadedLogoData && !uploadedLogoData.startsWith('data:')) {
-                document.getElementById('customLogoUrlInput').value = uploadedLogoData;
-            }
-            setIconMode(link.iconMode || 'auto');
+            setLogoMode(link.iconMode || 'auto');
         } else {
-            document.getElementById('modalTitle').textContent = 'Tambah Link Pekerjaan';
+            document.getElementById('linkModalTitle').textContent = 'Tambah Link Pekerjaan';
             document.getElementById('linkId').value = '';
-            document.getElementById('linkPinned').value = 'false';
             document.getElementById('linkColor').value = '#2563eb';
             selectedEmoji = '💼';
-            setIconMode('auto');
+            setLogoMode('auto');
         }
-
         initEmojiPicker();
-        updateModalPreview();
-        modal.classList.add('open');
+        updateLogoPreview();
+        document.getElementById('linkModal').classList.add('open');
     }
 
-    function closeModal() {
-        document.getElementById('linkModal').classList.remove('open');
+    function editLink(id) {
+        const link = links.find(l => l.id === id);
+        if (link) openLinkModal(link);
     }
 
     function saveLink(e) {
         e.preventDefault();
         const id = document.getElementById('linkId').value;
-        const pinned = document.getElementById('linkPinned').value === 'true';
         const name = document.getElementById('linkName').value.trim();
         let url = document.getElementById('linkUrl').value.trim();
         const note = document.getElementById('linkNote').value.trim();
         const category = document.getElementById('linkCategory').value.trim() || 'Umum';
         const color = document.getElementById('linkColor').value;
+        const initial = document.getElementById('customInitialInput').value.trim().toUpperCase();
+        const customImage = document.getElementById('customLogoUrl').value.trim() || uploadedLogoDataUrl;
 
-        if (!/^https?:\/\//i.test(url)) {
-            url = 'https://' + url;
-        }
+        if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
 
+        const existing = id ? links.find(l => l.id === id) : null;
         const itemData = {
             id: id || Date.now().toString(),
             name,
             url,
             note,
             category,
-            iconMode: currentIconMode,
+            iconMode: currentLogoMode,
             icon: selectedEmoji,
-            customLogo: currentIconMode === 'upload' ? uploadedLogoData : '',
+            initial,
+            customImage,
             color,
-            pinned
+            pinned: existing ? !!existing.pinned : false
         };
 
         if (id) {
@@ -1746,142 +1622,185 @@
             showToast('Link baru ditambahkan!');
         }
 
-        saveAllData();
-        renderCategories();
-        renderLinks();
-        renderTodoLinkOptions();
-        closeModal();
+        saveLocalState();
+        renderAll();
+        closeModal('linkModal');
     }
 
-    function editLink(e, id) {
-        e.stopPropagation();
-        const link = links.find(l => l.id === id);
-        if (link) openModal(link);
-    }
-
-    function deleteLink(e, id) {
-        e.stopPropagation();
+    function deleteLink(id) {
         links = links.filter(l => l.id !== id);
-        saveAllData();
-        renderCategories();
-        renderLinks();
-        renderTodoLinkOptions();
+        saveLocalState();
+        renderAll();
         showToast('Link dihapus.');
     }
 
-    // ==========================================
-    // 6. DAFTAR TUGAS (TO-DO LIST)
-    // ==========================================
+    // =========================================================================
+    // 6. DAFTAR TUGAS (TO-DO LIST) TERINTEGRASI
+    // =========================================================================
     function renderTodoLinkOptions() {
-        const select = document.getElementById('todoLinkRef');
+        const select = document.getElementById('todoLinkedApp');
         const current = select.value;
         select.innerHTML = '<option value="">-- Hubungkan ke Link (Opsional) --</option>';
         links.forEach(l => {
             const opt = document.createElement('option');
             opt.value = l.id;
-            opt.textContent = `🔗 ${l.name}`;
+            opt.textContent = '🔗 ' + l.name;
             select.appendChild(opt);
         });
         select.value = current;
     }
 
-    function renderTodos() {
-        const list = document.getElementById('todoList');
-        const countBadge = document.getElementById('todoCount');
-        const footer = document.getElementById('todoFooter');
-        list.innerHTML = '';
-
-        const activeCount = todos.filter(t => !t.completed).length;
-        const completedCount = todos.length - activeCount;
-        countBadge.textContent = `${activeCount} tersisa`;
-        footer.style.display = completedCount > 0 ? 'flex' : 'none';
-
-        if (todos.length === 0) {
-            list.innerHTML = '<li style="text-align: center; padding: 20px; font-size: 0.85rem; color: var(--text-secondary);">Belum ada daftar tugas.</li>';
-            return;
-        }
-
-        const sortedTodos = [...todos].sort((a, b) => Number(a.completed) - Number(b.completed));
-
-        sortedTodos.forEach(todo => {
-            const refLink = todo.linkId ? links.find(l => l.id === todo.linkId) : null;
-            const li = document.createElement('li');
-            li.className = `todo-item ${todo.completed ? 'completed' : ''} ${todo.priority === 'urgent' ? 'urgent' : ''}`;
-
-            li.innerHTML = `
-                <input type="checkbox" ${todo.completed ? 'checked' : ''} onchange="toggleTodo('${todo.id}')">
-                <div class="todo-content">
-                    <div class="todo-text">${escapeHtml(todo.text)}</div>
-                    <div class="todo-meta">
-                        ${todo.priority === 'urgent' ? '<span class="meta-tag urgent">🔥 Mendesak</span>' : ''}
-                        ${todo.dueDate ? `<span class="meta-tag">📅 ${escapeHtml(todo.dueDate)}</span>` : ''}
-                        ${refLink ? `<a class="meta-link" href="${escapeHtml(refLink.url)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(refLink.name)} ↗</a>` : ''}
-                    </div>
-                </div>
-                <button type="button" class="todo-delete" title="Hapus" onclick="deleteTodo('${todo.id}')">✕</button>
-            `;
-            list.appendChild(li);
-        });
-    }
-
     function addTodo(e) {
         e.preventDefault();
-        const input = document.getElementById('todoInput');
-        const dueDate = document.getElementById('todoDueDate').value;
-        const priority = document.getElementById('todoPriority').value;
-        const linkId = document.getElementById('todoLinkRef').value;
-        const text = input.value.trim();
+        const text = document.getElementById('todoInput').value.trim();
         if (!text) return;
 
         todos.unshift({
-            id: 't' + Date.now(),
+            id: Date.now().toString(),
             text,
-            completed: false,
-            dueDate,
-            priority,
-            linkId
+            dueDate: document.getElementById('todoDueDate').value,
+            priority: document.getElementById('todoPriority').value,
+            linkId: document.getElementById('todoLinkedApp').value,
+            done: false
         });
 
-        input.value = '';
+        document.getElementById('todoInput').value = '';
         document.getElementById('todoDueDate').value = '';
         document.getElementById('todoPriority').value = 'normal';
-        document.getElementById('todoLinkRef').value = '';
+        document.getElementById('todoLinkedApp').value = '';
 
-        saveAllData();
+        saveLocalState();
         renderTodos();
+        showToast('Tugas ditambahkan!');
     }
 
     function toggleTodo(id) {
-        const todo = todos.find(t => t.id === id);
-        if (todo) {
-            todo.completed = !todo.completed;
-            saveAllData();
+        const idx = todos.findIndex(t => t.id === id);
+        if (idx !== -1) {
+            todos[idx].done = !todos[idx].done;
+            saveLocalState();
             renderTodos();
         }
     }
 
     function deleteTodo(id) {
         todos = todos.filter(t => t.id !== id);
-        saveAllData();
+        saveLocalState();
         renderTodos();
     }
 
     function clearCompletedTodos() {
-        todos = todos.filter(t => !t.completed);
-        saveAllData();
+        todos = todos.filter(t => !t.done);
+        saveLocalState();
         renderTodos();
-        showToast('Tugas selesai telah dibersihkan.');
+        showToast('Tugas selesai dibersihkan.');
     }
 
-    // ==========================================
-    // 7. BACKUP & RESTORE JSON
-    // ==========================================
+    function renderTodos() {
+        const list = document.getElementById('todoList');
+        const remaining = todos.filter(t => !t.done).length;
+        const completed = todos.filter(t => t.done).length;
+        document.getElementById('todoCountBadge').textContent = `${remaining} tersisa`;
+        document.getElementById('todoFooter').style.display = completed > 0 ? 'flex' : 'none';
+
+        list.innerHTML = '';
+        if (todos.length === 0) {
+            list.innerHTML = `<div style="text-align: center; padding: 24px 10px; color: var(--text-secondary); font-size: 0.84rem;">Belum ada daftar tugas.</div>`;
+            return;
+        }
+
+        const sortedTodos = [...todos].sort((a, b) => Number(a.done) - Number(b.done));
+
+        sortedTodos.forEach(todo => {
+            const linkedApp = todo.linkId ? links.find(l => l.id === todo.linkId) : null;
+            const item = document.createElement('div');
+            item.className = `todo-item ${todo.priority === 'urgent' ? 'urgent' : ''} ${todo.done ? 'done' : ''}`;
+
+            item.innerHTML = `
+                <input type="checkbox" ${todo.done ? 'checked' : ''} onchange="toggleTodo('${todo.id}')">
+                <div class="todo-content">
+                    <div class="todo-text">${escapeHtml(todo.text)}</div>
+                    <div class="todo-tags">
+                        ${todo.priority === 'urgent' ? '<span class="tag-mini urgent">🔥 Mendesak</span>' : ''}
+                        ${todo.dueDate ? `<span class="tag-mini">📅 ${escapeHtml(todo.dueDate)}</span>` : ''}
+                        ${linkedApp ? `<span class="tag-mini link-ref" onclick="openExternalUrl('${escapeHtml(linkedApp.url)}')">🔗 ${escapeHtml(linkedApp.name)}</span>` : ''}
+                    </div>
+                </div>
+                <button type="button" class="todo-del" title="Hapus Tugas" onclick="deleteTodo('${todo.id}')">✕</button>
+            `;
+            list.appendChild(item);
+        });
+    }
+
+    // =========================================================================
+    // 7. TEMA, PIN KEAMANAN & BACKUP / RESTORE
+    // =========================================================================
+    function applyTheme() {
+        const isDark = localStorage.getItem('wl_theme') === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.getElementById('themeBtn').textContent = isDark ? '☀️ Terang' : '🌙 Gelap';
+    }
+
+    function toggleTheme() {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        localStorage.setItem('wl_theme', nextDark ? 'dark' : 'light');
+        applyTheme();
+    }
+
+    function openPinModal() {
+        const hasPin = !!localStorage.getItem('wl_app_pin');
+        document.getElementById('newPinInput').value = '';
+        document.getElementById('lockNowBtn').style.display = hasPin ? 'inline-flex' : 'none';
+        document.getElementById('removePinBtn').style.display = hasPin ? 'inline-flex' : 'none';
+        document.getElementById('pinModal').classList.add('open');
+    }
+
+    function savePinSetting() {
+        const val = document.getElementById('newPinInput').value.trim();
+        if (!/^\d{4,6}$/.test(val)) {
+            showToast('PIN harus berupa 4 hingga 6 digit angka.');
+            return;
+        }
+        localStorage.setItem('wl_app_pin', val);
+        showToast('PIN keamanan berhasil disimpan!');
+        closeModal('pinModal');
+    }
+
+    function removePinSetting() {
+        localStorage.removeItem('wl_app_pin');
+        showToast('PIN keamanan dihapus.');
+        closeModal('pinModal');
+    }
+
+    function lockAppNow() {
+        closeModal('pinModal');
+        document.getElementById('pinUnlockInput').value = '';
+        document.getElementById('pinOverlay').classList.add('open');
+    }
+
+    function verifyPin() {
+        const savedPin = localStorage.getItem('wl_app_pin');
+        const inputPin = document.getElementById('pinUnlockInput').value.trim();
+        if (!savedPin || inputPin === savedPin) {
+            document.getElementById('pinOverlay').classList.remove('open');
+            document.getElementById('pinUnlockInput').value = '';
+        } else {
+            showToast('PIN salah! Silakan coba lagi.');
+        }
+    }
+
     function exportData() {
-        const payload = { version: 2, links, todos };
-        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+        const backupObj = {
+            version: '3.1-multiuser',
+            workspaceId: sbConfig.workspaceId,
+            exportedAt: new Date().toISOString(),
+            links,
+            todos
+        };
+        const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backupObj, null, 2));
         const a = document.createElement('a');
         a.href = dataStr;
-        a.download = "backup-worklauncher.json";
+        a.download = `backup-worklauncher-${sbConfig.workspaceId}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -1904,12 +1823,9 @@
                     showToast('Format file backup tidak dikenali.');
                     return;
                 }
-                saveAllData();
-                renderCategories();
-                renderLinks();
-                renderTodoLinkOptions();
-                renderTodos();
-                showToast('Data berhasil dipulihkan!');
+                saveLocalState();
+                renderAll();
+                showToast('Data backup dipulihkan & disinkronkan ke Cloud!');
             } catch (err) {
                 showToast('Gagal membaca file backup.');
             }
@@ -1918,21 +1834,29 @@
         event.target.value = '';
     }
 
-    // ==========================================
-    // 8. INISIALISASI APLIKASI
-    // ==========================================
-    setupPWA();
-    initTheme();
-    checkPinOnLoad();
-    renderCategories();
-    renderLinks();
-    renderTodoLinkOptions();
-    renderTodos();
-
-    if (cloudConfig && cloudConfig.url && cloudConfig.key) {
-        pullFromCloud(false);
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
     }
-</script>
 
+    function renderAll() {
+        renderCategories();
+        renderLinks();
+        renderTodoLinkOptions();
+        renderTodos();
+    }
+
+    // =========================================================================
+    // INISIALISASI APLIKASI
+    // =========================================================================
+    applyTheme();
+    initPwaManifest();
+    renderAll();
+
+    if (localStorage.getItem('wl_app_pin')) {
+        document.getElementById('pinOverlay').classList.add('open');
+    }
+
+    pullFromCloud(false);
+</script>
 </body>
 </html>
